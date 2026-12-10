@@ -24,6 +24,30 @@
           "value": "若结论成立，在固定系统规模下，只用度差就能刻画储存功曲线随两种度数的变化。内部度数的限制排除了端点度数的影响。"
         }
       },
+      "review": {
+        "boundary_cases": "Sizes divisible by four and endpoint degrees 0 and Kmax are excluded. The lower degree 2 and the upper interior degree Kmax − 2 are included when admissible. The equality includes t = 0, with zero work on both sides.",
+        "correspondence": {
+          "conclusion": "The positive target asserts equality of the two stored-work values for every admissible choice.",
+          "correspondence": "Both manuscript statements give the same modular offsets, Pauli generator and work trace. The size and degree guards, normalized energy minimizers and universal work equality implement the registered interior-degree question.",
+          "definitions": "Figure 1 and Eqs. (1)–(2) on p. 2 give the generator, periodic neighbours and maximum degree. Section II introduces the pure battery ground state. In §II.A, Eq. (5) on p. 2 gives charger evolution and Eq. (6) on p. 3 gives total stored work with battery degree K′ and charger degree K.",
+          "hypotheses": "N > 2 with 4 not dividing N. Each ordered pair uses distinct positive even interior degrees and both gaps are equal. Each battery starts in a unit ground state and both evaluations use the same nonnegative real time.",
+          "reviewer": "site-review-P28ZDlesS1i1MMPv5m_Wxr0frOCLus1ecpgRkmtsIWA",
+          "scope": "Issue #20091 records the universal question over all eligible sizes and distinct positive even interior degrees. The paper reports an initial trend for N ≤ 10 and calls for larger sizes. The contrast repeats the same inequality. The formalization uses the first numerical trend clause.",
+          "source_statement": "The first numerical trend clause of the right-column Remark in arXiv:2512.22908v2, §III.A.2, p. 6 reports unchanged stored work at fixed absolute degree gap for sizes away from multiples of four, based on observations with N ≤ 10."
+        },
+        "dependencies": "The fixed target defines its finite circulant and matrix model in Mathlib. The candidate disproof imports the pinned TrureTuring result and identifies the tensor encodings. Elaborating the bridge is assigned to the repository CI.",
+        "domains": "Natural system sizes and degrees, finite Hilbert spaces of N qubits over ℂ, normalized battery ground states, and real times t ≥ 0.",
+        "evidence": {
+          "audit_sha256": "5b0a644a32d3df93adbdcb6ce5bc87ddf9bda8e205e56b64401ece297d9a525b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0ed34730cd480a3cedf27e003c611e91d9d512cf07828a50a005809a3e21ecbe"
+        },
+        "nonvacuity": "At N = 14, Kmax is 12 and the distinct ordered pairs (4,8) and (2,6) have common gap 4. The cited theorem supplies normalized battery ground states and uses t = π/4.",
+        "preparer": "site-publication-c3ec0b3d564d149e9249297afdc0ee265cdeb4da",
+        "reviewer": "site-review-P28ZDlesS1i1MMPv5m_Wxr0frOCLus1ecpgRkmtsIWA",
+        "source_sha256": "2f2af28ece0a92a1f898388c450776c37a9f213c7a2a6c976263cc80d8caf81c",
+        "target_digest": "fdd2394d065ad341d450846430c1c2583c80506f67449e642936d11bc03a5dde"
+      },
       "source": {
         "authors": [
           "Debkanta Ghosh",
@@ -38,7 +62,7 @@
         "revision": "c3ec0b3d564d149e9249297afdc0ee265cdeb4da",
         "sha256": "2f2af28ece0a92a1f898388c450776c37a9f213c7a2a6c976263cc80d8caf81c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fdd2394d065ad341d450846430c1c2583c80506f67449e642936d11bc03a5dde"
     }
   }
