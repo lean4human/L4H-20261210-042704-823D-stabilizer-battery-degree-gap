@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The explicit inequality between i and j excludes loops. The interior bound avoids distance N/2.",
+      "clause": "circulant-neighbourhood",
+      "conclusion": "The two modular equalities make the adjacency symmetric and wrap both ends of the cycle.",
+      "definitions": "The range of d plus one implements the distances 1 through K/2 in either direction.",
+      "dependencies": "The definition uses finite natural-number indexing, addition and remainder.",
+      "hypotheses": "The problem uses even admissible K and a common cycle on N sites.",
+      "nonvacuity": "For N = 14 and K = 4 the offsets are ±1 and ±2, so site 0 has four neighbours.",
+      "quantifiers": "The cycle is indexed by every site i and every potential neighbour j in Fin N.",
+      "scope_and_credit": "Figure 1 and the periodic convention following Eq. (2) specify both neighbours at each distance. The corrected excerpt includes both offsets and the modulo convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each admissible neighbourhood has disjoint sites and excludes the centre. Identity fills the sites outside the centre and its neighbourhood.",
+      "clause": "pauli-hamiltonian",
+      "conclusion": "The matrix entries of the tensor product multiply over sites, and the Hamiltonian sums generators with coefficient one.",
+      "definitions": "The local factors are the standard Pauli X, Pauli Z and the two-by-two identity matrix.",
+      "dependencies": "This uses finite matrix entries and finite products and sums over the qubit sites.",
+      "hypotheses": "The site factors use the fixed even-degree circulant adjacency from Figure 1.",
+      "nonvacuity": "For K = 2 on an admissible cycle each summand has a central X and two neighbouring Z factors.",
+      "quantifiers": "There is a generator at every centre i, with one local factor at every site j.",
+      "scope_and_credit": "Equations (1)–(2) give the unit-coupling sum of generators. The manuscript indexes sites from 0 through N − 1 and takes the product of site operators acting on distinct qubits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiples of four are outside the selected branch. Several smallest permitted sizes have too few degrees to select a pair.",
+      "clause": "system-size",
+      "conclusion": "The proposition extrapolates the first reported trend to the admissible system sizes.",
+      "definitions": "The Lean relation ¬ 4 ∣ N is the first trend clause condition N ≠ 4N′ for every positive N′.",
+      "dependencies": "The only size operations are natural-number comparison and divisibility.",
+      "hypotheses": "The guard 2 < N gives the recorded cycle model and restricts the positive integer domain.",
+      "nonvacuity": "The archived instance N = 14 satisfies 2 < N and ¬ 4 ∣ N.",
+      "quantifiers": "The assertion quantifies universally over all natural cycle sizes N satisfying the two guards.",
+      "scope_and_credit": "The paper reports initial observations for N ≤ 10. Issue #20091 records the universal question and the frozen manuscript labels it an interior-degree version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero and the maximal degree are excluded. If maxDegree is less than 4, there are no admissible degrees.",
+      "clause": "interior-degrees",
+      "conclusion": "For an admissible degree the additive inequality is equivalent to the written upper bound K ≤ maxDegree − 2.",
+      "definitions": "MaxDegree uses N − 2 for even N and N − 1 for odd N as in the figure caption.",
+      "dependencies": "With K ≥ 2, the additive upper bound is equivalent to the written truncated-subtraction bound on naturals. This covers sizes whose maximum degree is below four.",
+      "hypotheses": "Evenness, the lower bound of 2 and K + 2 ≤ maxDegree enforce positive even interior degrees.",
+      "nonvacuity": "At N = 14 the bound is 12 and all four selected degrees lie between 2 and 10.",
+      "quantifiers": "Each of the four natural degree variables receives the same predicate at its chosen N.",
+      "scope_and_credit": "The maximum comes from Figure 1. The exclusion of endpoints is the specialization registered in issue #20091.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair may be reversed or reused. Proposition 1 of the paper accounts for reversing one pair.",
+      "clause": "pairs-and-gap",
+      "conclusion": "Pairs with equal positive absolute degree differences are the comparisons required by the frozen equality.",
+      "definitions": "Nat.dist on naturals is the absolute difference. The battery index b corresponds to the paper’s K′, with c corresponding to K.",
+      "dependencies": "The guards use natural-number distance and the previously defined admissibility predicate.",
+      "hypotheses": "All four degrees are admissible and the two degrees of each ordered pair differ.",
+      "nonvacuity": "The ordered choices (4,8) and (2,6) at N = 14 satisfy both distinctness checks and have common gap 4.",
+      "quantifiers": "The variables Kb, Kc, Lb and Lc are universally quantified at the same fixed N.",
+      "scope_and_credit": "The paper supplies the degree-gap trend and the order of the physical roles. Issue #20091 specifies the general quantifiers and interior comparisons.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The norm guard excludes the zero vector. Choice of phase gives the same rank-one initial density.",
+      "clause": "ground-states",
+      "conclusion": "For a finite Hermitian Hamiltonian, unit Rayleigh minimizers are the unit vectors in the ground eigenspace.",
+      "definitions": "A state is a complex amplitude on every qubit basis string. The test is normalized minimization of the Rayleigh expectation.",
+      "dependencies": "Real expectation agrees with the Hermitian matrix expectation for the finite complex Pauli Hamiltonian.",
+      "hypotheses": "Each tested state has squared norm one, with its own battery Hamiltonian in the expectation.",
+      "nonvacuity": "Finite Hermitian Hamiltonians admit unit ground states. The upstream result supplies the two specific states used in the counterexample.",
+      "quantifiers": "The ground-state test quantifies over all unit vectors, and claimFor quantifies separately over the two ground states.",
+      "scope_and_credit": "The paper initializes in the pure battery ground state. The frozen formulation allows every unit representative satisfying that initialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the evolution is the identity, giving zero work. The real-part operation preserves the trace value because the factors are Hermitian.",
+      "clause": "stored-work",
+      "conclusion": "The work equals the real energy increase and agrees with the paper’s trace of the density change times H_B.",
+      "definitions": "The outer product forms the pure density, the exponential uses the charger, and the trace uses the battery.",
+      "dependencies": "Matrix multiplication, conjugate transpose, trace and normed-space exponential implement Eqs. (5)–(6).",
+      "hypotheses": "The density is evolved by conjugating it with the charging unitary and its conjugate transpose.",
+      "nonvacuity": "The rank-one initial state is defined for every normalized ground vector, and the exponential exists for every finite matrix and real t.",
+      "quantifiers": "Work is evaluated for each choice of battery, charger, unit ground state and real time.",
+      "scope_and_credit": "The work is the total-system stored work of Eq. (6), with a state argument made explicit by the frozen formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero time is included. Distinctness applies within each pair, so an identical pair or its reverse is allowed.",
+      "clause": "universal-equality",
+      "conclusion": "The registered Lean target is the positive work equality under all guards. A disproof proves the negation of that universally quantified proposition.",
+      "definitions": "The two sides evaluate the stored work function with ordered battery and charger roles and with their own initial state.",
+      "dependencies": "The statement depends on the Hamiltonian, the ground-state predicate, the work definition and equality in ℝ.",
+      "hypotheses": "The system size, admissibility, within-pair inequality and shared gap guards precede these state and time quantifiers.",
+      "nonvacuity": "The upstream witnesses at time π/4 meet the guards and give the two values 0 and 14.",
+      "quantifiers": "Every g and h passing their own ground-state predicates and every common nonnegative real t are quantified.",
+      "scope_and_credit": "The paper gives the numerical trend. Issue #20091 fixes this precise universal formulation, and the TrureTuring theorem result supplies its separate refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerical bound N ≤ 10 dates the paper’s observation. The repeated divisibility condition in the second clause is retained as a source ambiguity.",
+      "clause": "registered-proposition",
+      "conclusion": "The target is the positive universal equality for the interior-degree reading of the first numerical trend clause.",
+      "definitions": "The top-level wishpool_target_prop is exactly claimFor applied to StabilizerBattery.hamiltonian.",
+      "dependencies": "The proposition imports Mathlib. The separate cited proof imports the fixed TrureTuring module.",
+      "hypotheses": "The restrictions on the model, size, degree gap, ground states and time appear in claimFor.",
+      "nonvacuity": "The formal N = 14 example lies outside the exploratory sample and inside the frozen proposition’s domain.",
+      "quantifiers": "All universal quantifiers come from claimFor, specialized to the fixed circulant Hamiltonian.",
+      "scope_and_credit": "Ghosh, Konar, Francica, Pal and Sen(De) receive credit for the numerical trend. TrureTuring receives credit for the formal refutation of the specified interior version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0ed34730cd480a3cedf27e003c611e91d9d512cf07828a50a005809a3e21ecbe",
+  "repository": "lean4human/L4H-20261210-042704-823D-stabilizer-battery-degree-gap",
+  "reviewer_operation": "site-review-P28ZDlesS1i1MMPv5m_Wxr0frOCLus1ecpgRkmtsIWA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The verbatim anchors cover the modular neighbourhood, Pauli Hamiltonian, degree bounds, size guard, ordered pairs with a common positive gap, unit ground states, trace formula and universal work equality at a shared nonnegative time. Figure 1 and Eqs. (1)–(2), (5)–(6) in arXiv:2512.22908v2 establish the model. Its first numerical trend clause on p. 6 selects four not dividing N and describes evidence for N ≤ 10. The contrast clause repeats the inequality. Issue #20091 fixes the universal interior-degree question with each pair ordered battery first. The frozen target asserts the equality. The pinned TrureTuring declaration supplies its negation using N = 14, pairs (4, 8) and (2, 6), and work values 0 and 14 at π/4.",
+  "source_digest": "2f2af28ece0a92a1f898388c450776c37a9f213c7a2a6c976263cc80d8caf81c",
+  "target_id": "proposition"
+}
